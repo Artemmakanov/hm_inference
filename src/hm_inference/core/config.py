@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     port: int = 8000
     top_k_default: int = 10
 
+    # SLA thresholds for latency guards (milliseconds).
+    sla_total_latency_ms: float = 50.0
+    sla_embedding_latency_ms: float = 5.0
+    sla_model_latency_ms: float = 25.0
+    sla_history_latency_ms: float = 15.0
+    sla_postprocess_latency_ms: float = 10.0
+
 
 settings = Settings()
 
