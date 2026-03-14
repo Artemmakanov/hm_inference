@@ -1,0 +1,46 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hm_api
+    environment:
+      - HM_TRANSACTIONS_PARQUET=/app/data/processed/transactions_train.parquet
+      - HM_USER_EMBEDDINGS_PARQUET=/app/data/artifacts/naive_user_embeddings.parquet
+      - HM_ITEM_EMBEDDINGS_PARQUET=/app/data/artifacts/naive_item_embeddings.parquet
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    command: >
+      uvicorn hm_inference.app:app
+      --host 0.0.0.0
+      --port 8000
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: hm_prometheus
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - api
+
+  locust:
+    image: locustio/locust:2.36.2
+    container_name: hm_locust
+    volumes:
+      - ./locust:/mnt/locust
+      - ./data:/mnt/data:ro
+      - ./reports:/mnt/reports
+    environment:
+      - LOCUST_CUSTOMER_ID=0
+      - LOCUST_TOP_K=10
+      - LOCUST_CUSTOMERS_FILE=/mnt/data/artifacts/locust_customers.txt
+    ports:
+      - "8089:8089"
+    command: -f /mnt/locust/locustfile.py --host=http://api:8000 --headless --csv=/mnt/reports/locust --csv-full-history --html=/mnt/reports/locust_report.html -u 100 -r 2 -t 100s
+    depends_on:
+      - api
+

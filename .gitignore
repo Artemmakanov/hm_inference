@@ -1,4 +1,6 @@
 trash/
+.DS_Store
+reports/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -207,3 +209,11 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Project data artifacts
+data/processed/
+data/artifacts/
+data/raw/
+reports/*
+!reports/.gitkeep
+.env

@@ -11,11 +11,22 @@ dependencies = [
     "kaggle (>=2.0.0,<3.0.0)",
     "kagglehub (>=1.0.0,<2.0.0)",
     "ipykernel (>=7.2.0,<8.0.0)",
-    "pandas (>=3.0.1,<4.0.0)",
+    "pandas (>=2.2.0,<3.0.0)",
     "matplotlib (>=3.10.8,<4.0.0)",
     "scikit-learn (>=1.8.0,<2.0.0)",
-    "seaborn (>=0.13.2,<0.14.0)"
+    "scipy (>=1.15.0,<2.0.0)",
+    "seaborn (>=0.13.2,<0.14.0)",
+    "fastapi (>=0.115.0,<1.0.0)",
+    "uvicorn (>=0.34.0,<1.0.0)",
+    "numpy (>=2.2.0,<3.0.0)",
+    "pyarrow (>=20.0.0,<21.0.0)",
+    "prometheus-fastapi-instrumentator (>=7.1.0,<8.0.0)",
+    "pydantic-settings (>=2.9.0,<3.0.0)",
+    "locust (>=2.36.0,<3.0.0)"
 ]
+
+[tool.poetry]
+packages = [{ include = "hm_inference", from = "src" }]
 
 
 [build-system]
